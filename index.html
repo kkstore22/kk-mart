@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover handpicked shopping deals across fashion, electronics, home and beauty.">
+<title>KK MART | Best Shopping Deals</title>
+<style>
+:root{--green:#087b48;--dark:#10251d;--blue:#1769aa;--bg:#f5f7f8;--muted:#65736d}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#17221d}
+header{background:#092d20;color:#fff;padding:16px max(16px,calc((100% - 1180px)/2));display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:900;letter-spacing:1px;color:#fff;text-decoration:none}.logo span{color:#55d58c}
+.search{flex:1;min-width:210px;display:flex}.search input{width:100%;padding:12px;border:0;border-radius:8px 0 0 8px;font-size:15px}.search button{border:0;padding:0 17px;background:#55d58c;border-radius:0 8px 8px 0;cursor:pointer}
+.header-link{color:#fff;text-decoration:none;font-size:14px}
+.hero{background:linear-gradient(120deg,#0b4932,#176b4a);color:white;padding:38px 18px;text-align:center}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,5vw,42px)}.hero p{margin:0;color:#d9f4e6}
+.wrap{max-width:1180px;margin:22px auto;padding:0 16px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:18px}
+.categories{display:flex;gap:8px;flex-wrap:wrap}.categories button,.sort{border:1px solid #d6dfda;background:white;padding:9px 13px;border-radius:20px;cursor:pointer}
+.categories button.active{background:var(--green);color:white;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:17px}
+.card{background:white;border:1px solid #e5ebe7;border-radius:13px;overflow:hidden;box-shadow:0 3px 12px #14291d0b;display:flex;flex-direction:column}
+.card img{width:100%;height:210px;object-fit:contain;background:#fff;padding:10px}
+.info{padding:13px;display:flex;flex-direction:column;gap:8px;flex:1}.brand{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}.name{font-size:15px;font-weight:700;line-height:1.35;min-height:40px}
+.prices{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.price{font-size:20px;font-weight:800;color:var(--green)}.old{font-size:13px;color:#7a8580;text-decoration:line-through}.off{font-size:12px;background:#e5f7ec;color:#087b48;padding:4px 7px;border-radius:5px;font-weight:700}
+.actions{display:flex;gap:7px;margin-top:auto}.buy,.copy{border:0;border-radius:7px;padding:10px 8px;font-weight:700;cursor:pointer}.buy{background:var(--green);color:#fff;flex:1;text-align:center;text-decoration:none}.copy{background:#edf2ef;color:#23352b}
+.empty{background:white;border-radius:10px;padding:30px;text-align:center;color:var(--muted);grid-column:1/-1}
+footer{margin-top:45px;background:#10251d;color:#d8e5dd;padding:25px 16px;text-align:center;font-size:13px;line-height:1.6}
+.disclosure{max-width:900px;margin:0 auto 14px;color:#637169;font-size:12px}
+.admin-toggle{background:transparent;color:#d8e5dd;border:1px solid #63776b;border-radius:6px;padding:7px 10px;cursor:pointer}
+.admin{display:none;background:#fff;border:1px solid #dce5df;border-radius:12px;padding:18px;margin:18px 0}.admin.show{display:block}
+.admin h2{margin-top:0}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.formgrid input,.formgrid select{padding:10px;border:1px solid #cfd9d2;border-radius:7px;width:100%}.admin button{padding:10px 14px;border:0;border-radius:7px;background:var(--blue);color:white;cursor:pointer;margin:8px 6px 0 0}
+.note{font-size:12px;color:#6b7770;line-height:1.5}
+@media(max-width:600px){header{gap:12px}.logo{font-size:23px}.header-link{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card img{height:155px}.info{padding:10px}.name{font-size:13px}.price{font-size:17px}.copy{padding:9px 6px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#">KK <span>MART</span></a>
+  <div class="search"><input id="search" type="search" placeholder="Search products and deals..."><button aria-label="Search">🔍</button></div>
+  <a class="header-link" href="#deals">Latest Deals</a>
+  <a class="header-link" href="#about">About</a>
+</header>
+<section class="hero">
+  <h1>Smart Shopping. Best Deals.</h1>
+  <p>Discover handpicked offers from trusted shopping platforms.</p>
+</section>
+<main class="wrap" id="deals">
+  <div class="toolbar">
+    <div class="categories" id="categories"></div>
+    <select class="sort" id="sort" aria-label="Sort products">
+      <option value="featured">Sort: Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="discount">Biggest Discount</option>
+    </select>
+  </div>
+  <section class="admin" id="admin">
+    <h2>Add a product</h2>
+    <p class="note">Enter an image URL and your affiliate tracking URL. Product data added here is saved in this browser only. For a public update visible to everyone, update <b>products.json</b> and publish the site again.</p>
+    <form id="productForm">
+      <div class="formgrid">
+        <input id="pName" placeholder="Product name" required>
+        <input id="pBrand" placeholder="Store / brand (e.g. Myntra, Amazon)">
+        <input id="pCategory" placeholder="Category (Fashion, Electronics...)" required>
+        <input id="pPrice" type="number" min="0" step="0.01" placeholder="Offer price (₹)" required>
+        <input id="pOld" type="number" min="0" step="0.01" placeholder="Original price (₹)">
+        <input id="pImage" type="url" placeholder="Product image URL" required>
+        <input id="pLink" type="url" placeholder="Affiliate / tracking URL" required>
+      </div>
+      <button type="submit">Save product in this browser</button>
+      <button type="button" id="exportBtn">Export my products (JSON)</button>
+      <button type="button" id="resetBtn">Reset browser additions</button>
+    </form>
+  </section>
+  <div class="grid" id="productGrid"></div>
+</main>
+<footer id="about">
+  <div class="disclosure">Affiliate disclosure: Some links on this website may be affiliate links. If you purchase through them, KK MART may earn a commission at no extra cost to you. Prices and availability are controlled by the seller and may change.</div>
+  <div>© <span id="year"></span> KK MART. Product names, logos and trademarks belong to their respective owners.</div>
+  <p><button class="admin-toggle" id="adminToggle">Admin: Add products</button></p>
+</footer>
+<script>
+const products = [
+ {name:"Women's Printed Dress",brand:"Example Store",category:"Fashion",price:449,oldPrice:1799,image:"https://placehold.co/600x600/f4f4f4/555?text=Add+Product+Image",link:"https://example.com"},
+ {name:"Striped Casual Shirt",brand:"Example Store",category:"Fashion",price:270,oldPrice:899,image:"https://placehold.co/600x600/f4f4f4/555?text=Add+Product+Image",link:"https://example.com"},
+ {name:"Wireless Earbuds",brand:"Example Store",category:"Electronics",price:999,oldPrice:1999,image:"https://placehold.co/600x600/f4f4f4/555?text=Add+Product+Image",link:"https://example.com"},
+ {name:"Kitchen Storage Set",brand:"Example Store",category:"Home",price:399,oldPrice:799,image:"https://placehold.co/600x600/f4f4f4/555?text=Add+Product+Image",link:"https://example.com"}
+];
+const grid=document.getElementById('productGrid'), categoryBox=document.getElementById('categories');
+let activeCategory='All';
+const addedKey='kkmart-added-products';
+function added(){try{return JSON.parse(localStorage.getItem(addedKey)||'[]')}catch(e){return []}}
+function allProducts(){return [...products,...added()]}
+function money(n){return '₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2})}
+function discount(p){return p.oldPrice>p.price?Math.round((p.oldPrice-p.price)/p.oldPrice*100):0}
+function renderCategories(){
+ const cats=['All',...new Set(allProducts().map(p=>p.category).filter(Boolean))];
+ categoryBox.innerHTML='';
+ cats.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.className=c===activeCategory?'active':'';b.onclick=()=>{activeCategory=c;render()};categoryBox.appendChild(b)});
+}
+function render(){
+ renderCategories();
+ let list=allProducts().filter(p=>(activeCategory==='All'||p.category===activeCategory));
+ const q=document.getElementById('search').value.toLowerCase();
+ list=list.filter(p=>(p.name+' '+p.brand+' '+p.category).toLowerCase().includes(q));
+ const s=document.getElementById('sort').value;
+ if(s==='low')list.sort((a,b)=>a.price-b.price);if(s==='high')list.sort((a,b)=>b.price-a.price);if(s==='discount')list.sort((a,b)=>discount(b)-discount(a));
+ grid.innerHTML='';
+ if(!list.length){grid.innerHTML='<div class="empty">No products found. Try another search or category.</div>';return}
+ list.forEach(p=>{
+  const card=document.createElement('article');card.className='card';
+  const img=document.createElement('img');img.src=p.image;img.alt=p.name;img.loading='lazy';img.onerror=()=>img.src='https://placehold.co/600x600/f4f4f4/555?text=Image+Unavailable';
+  const info=document.createElement('div');info.className='info';
+  const brand=document.createElement('div');brand.className='brand';brand.textContent=p.brand||p.category;
+  const name=document.createElement('div');name.className='name';name.textContent=p.name;
+  const prices=document.createElement('div');prices.className='prices';
+  const price=document.createElement('span');price.className='price';price.textContent=money(p.price);prices.appendChild(price);
+  if(p.oldPrice){const old=document.createElement('span');old.className='old';old.textContent=money(p.oldPrice);prices.appendChild(old)}
+  if(discount(p)){const off=document.createElement('span');off.className='off';off.textContent=discount(p)+'% OFF';prices.appendChild(off)}
+  const actions=document.createElement('div');actions.className='actions';
+  const buy=document.createElement('a');buy.className='buy';buy.textContent='BUY NOW';buy.href=p.link;buy.target='_blank';buy.rel='sponsored nofollow noopener';
+  const copy=document.createElement('button');copy.className='copy';copy.textContent='COPY LINK';copy.onclick=async()=>{try{await navigator.clipboard.writeText(p.link);copy.textContent='COPIED!';setTimeout(()=>copy.textContent='COPY LINK',1400)}catch(e){prompt('Copy affiliate link:',p.link)}};
+  actions.append(buy,copy);info.append(brand,name,prices,actions);card.append(img,info);grid.appendChild(card);
+ });
+}
+document.getElementById('search').addEventListener('input',render);
+document.getElementById('sort').addEventListener('change',render);
+document.getElementById('adminToggle').onclick=()=>document.getElementById('admin').classList.toggle('show');
+document.getElementById('productForm').onsubmit=e=>{
+ e.preventDefault();
+ const p={name:pName.value.trim(),brand:pBrand.value.trim(),category:pCategory.value.trim(),price:Number(pPrice.value),oldPrice:Number(pOld.value)||0,image:pImage.value.trim(),link:pLink.value.trim()};
+ if(!/^https?:\/\//i.test(p.link)||!/^https?:\/\//i.test(p.image)){alert('Please enter valid http/https URLs.');return}
+ const arr=added();arr.push(p);localStorage.setItem(addedKey,JSON.stringify(arr));e.target.reset();render();alert('Product saved in this browser.');
+};
+document.getElementById('exportBtn').onclick=()=>{
+ const blob=new Blob([JSON.stringify(added(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kk-mart-added-products.json';a.click();URL.revokeObjectURL(a.href);
+};
+document.getElementById('resetBtn').onclick=()=>{if(confirm('Remove browser-only additions?')){localStorage.removeItem(addedKey);render()}};
+document.getElementById('year').textContent=new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
